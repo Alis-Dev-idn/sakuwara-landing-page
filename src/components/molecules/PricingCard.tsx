@@ -5,7 +5,6 @@ import type { DownloadCtaConfig, PricingPlanConfig } from '@/config';
 
 export interface PricingCardProps {
   plan: PricingPlanConfig;
-  billingPeriod: 'monthly' | 'yearly';
   onPlaceholderCta: (cta: DownloadCtaConfig) => void;
 }
 
@@ -50,11 +49,11 @@ const ACCENT_STYLES: Record<
 };
 
 /**
- * Kartu paket langganan Sakuwara yang menampilkan harga bulanan/tahunan,
+ * Kartu paket langganan Sakuwara yang menampilkan harga,
  * harga coret, badge diskon, daftar fitur, dan tombol CTA terkonfigurasi.
  */
-export function PricingCard({ plan, billingPeriod, onPlaceholderCta }: PricingCardProps) {
-  const details = billingPeriod === 'yearly' ? plan.yearly : plan.monthly;
+export function PricingCard({ plan, onPlaceholderCta }: PricingCardProps) {
+  const details = plan.pricing;
   const styles = ACCENT_STYLES[plan.accent];
 
   return (

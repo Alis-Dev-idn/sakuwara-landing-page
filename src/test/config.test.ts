@@ -69,26 +69,19 @@ describe('Konfigurasi terpusat & pemetaan aset root', () => {
     expect(heroConfig.primaryCta.icon).toBeTruthy();
     expect(heroConfig.secondaryCta.icon).toBeTruthy();
 
-    expect(pricingConfig.plans).toHaveLength(4);
-    expect(pricingConfig.plans.map((p) => p.monthly.price)).toEqual([
+    expect(pricingConfig.plans).toHaveLength(3);
+    expect(pricingConfig.plans.map((p) => p.pricing.price)).toEqual([
       'Rp 0',
-      'Rp 15.000 / bln',
-      'Rp 45.000 / bln',
-      'Rp 75.000 / bln',
-    ]);
-    expect(pricingConfig.plans.map((p) => p.yearly.price)).toEqual([
-      'Rp 0',
-      'Rp 162.000 / thn',
-      'Rp 486.000 / thn',
-      'Rp 810.000 / thn',
+      'Rp 25.000 / bln',
+      'Rp 280.000 / thn',
     ]);
   });
 
-  it('mengonfigurasi tautan WhatsApp dengan format { nomor, message } untuk paket Basic hingga Max', () => {
-    const [freePlan, basicPlan, premiumPlan, maxPlan] = pricingConfig.plans;
+  it('mengonfigurasi tautan WhatsApp dengan format { nomor, message } untuk paket Bulanan dan Tahunan', () => {
+    const [freePlan, monthlyPlan, yearlyPlan] = pricingConfig.plans;
 
     expect(freePlan?.cta.whatsapp).toBeUndefined();
-    for (const paidPlan of [basicPlan, premiumPlan, maxPlan]) {
+    for (const paidPlan of [monthlyPlan, yearlyPlan]) {
       expect(paidPlan?.cta.whatsapp).toBeDefined();
       expect(paidPlan?.cta.whatsapp?.nomor.trim().length).toBeGreaterThan(0);
       expect(paidPlan?.cta.whatsapp?.message.trim().length).toBeGreaterThan(0);

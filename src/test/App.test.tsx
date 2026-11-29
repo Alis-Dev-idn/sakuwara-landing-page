@@ -80,18 +80,14 @@ describe('Landing Page Sakuwara', () => {
     expect(within(tablist).getAllByRole('tab')).toHaveLength(11);
   });
 
-  it('menampilkan 4 paket harga dan mengganti tampilan harga saat toggle Bulanan / Tahunan ditekan', () => {
+  it('menampilkan 3 paket harga (Gratis, Bulanan, Tahunan) secara langsung tanpa toggle', () => {
     render(<App />);
 
-    expect(screen.getByText('Rp 45.000 / bln')).toBeInTheDocument();
-
-    const yearlyBtn = screen.getByRole('button', {
-      name: new RegExp(pricingConfig.yearlyLabel, 'i'),
-    });
-    fireEvent.click(yearlyBtn);
-
-    expect(screen.getByText('Rp 486.000 / thn')).toBeInTheDocument();
-    expect(screen.getByText('Rp 810.000 / thn')).toBeInTheDocument();
+    expect(screen.getByText('Rp 0')).toBeInTheDocument();
+    expect(screen.getByText('Rp 25.000 / bln')).toBeInTheDocument();
+    expect(screen.getByText('Rp 280.000 / thn')).toBeInTheDocument();
+    expect(screen.getByText('Rp 300.000')).toBeInTheDocument();
+    expect(screen.getByText('Hemat Rp 20rb')).toBeInTheDocument();
   });
 
   it('membuka dan menutup item FAQ serta drawer menu navigasi mobile', () => {

@@ -6,7 +6,7 @@ import type { WhatsAppCtaConfig } from './types';
  */
 export function buildWhatsAppUrl({ nomor, message }: WhatsAppCtaConfig): string {
   const digitsOnly = nomor.replace(/\D/g, '');
-  const normalizedNumber = digitsOnly.startsWith('+62')
+  const normalizedNumber = digitsOnly.startsWith('0')
     ? `62${digitsOnly.slice(1)}`
     : digitsOnly;
   const trimmedMessage = message.trim();

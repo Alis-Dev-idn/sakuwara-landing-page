@@ -5,35 +5,40 @@ import type { PricingConfig } from './types';
  * Nilai paket, harga, diskon, dan daftar fitur diselaraskan dengan
  * `monage-flutter/lib/core/config/subscription_plans_config.dart`.
  */
-const DEFAULT_WHATSAPP_NUMBER = '6285157853354'; // Ganti dengan nomor WhatsApp admin Sakuwara
+const DEFAULT_WHATSAPP_NUMBER = '6285157853354'; // Nomor WhatsApp admin Sakuwara
+
+const FULL_ACCESS_FEATURES = [
+  'Transaksi, pembukuan, dompet & tabungan tanpa batas',
+  'Kategori, anggaran & rencana bulanan unlimited',
+  'Tagihan rutin, manajemen aset & notes asumsi unlimited',
+  'Laporan lengkap + ekspor ke Excel (.xlsx)',
+  'Lampiran foto bukti struk & warna tema bebas',
+  'Semua fitur pengaturan & cadangan data (.skw) aktif',
+];
 
 export const pricingConfig: PricingConfig = {
   eyebrow: 'Pilih Paket Sakuwara',
-  title: 'Mulai Gratis, Upgrade Kapan Saja Sesuai Kebutuhan',
-  subtitle: 'Tanpa Iklan • Aman & Terenkripsi. Pilih siklus bulanan atau hemat ekstra 10% untuk langganan tahunan.',
-  monthlyLabel: 'Bulanan',
-  yearlyLabel: 'Tahunan',
-  yearlyBadge: 'Ekstra 10%',
-  // footnote: 'Seluruh harga dan kuota paket dapat disesuaikan terpusat di src/config/pricingConfig.ts.',
+  title: 'Mulai Gratis, Upgrade Full Akses Kapan Saja',
+  subtitle:
+    'Tanpa Iklan • Aman & Terenkripsi. Tersedia paket Gratis terbatas dan paket Full Akses Bulanan atau Tahunan yang lebih hemat.',
   footnote: '',
   plans: [
     {
       id: 'free',
       title: 'GRATIS',
-      subtitle: 'Paket awal gratis atau fallback pasca-trial',
+      subtitle: 'Cocok untuk mulai mencatat keuangan pribadi sehari-hari',
       accent: 'neutral',
-      monthly: {
-        price: 'Rp 0',
-        periodText: 'Gratis Terbatas',
-      },
-      yearly: {
+      pricing: {
         price: 'Rp 0',
         periodText: 'Gratis Terbatas',
       },
       features: [
-        'Maksimal 25 Transaksi / bulan',
-        'Maksimal 1 Dompet & 1 Pos Tabungan',
-        'Maksimal 5 Kategori & 5 Pos Anggaran'
+        'Maksimal 25 transaksi per bulan',
+        '1 pembukuan, 2 dompet & 2 pos tabungan',
+        'Maksimal 5 pos anggaran & kategori',
+        '2 rencana bulanan per pembukuan',
+        'Akses laporan lengkap (tanpa ekspor Excel)',
+        'Semua fitur pengaturan & cadangan data tetap aktif',
       ],
       cta: {
         id: 'plan-free',
@@ -46,124 +51,57 @@ export const pricingConfig: PricingConfig = {
       },
     },
     {
-      id: 'basic',
-      title: 'BASIC',
-      subtitle: 'Pencatatan kas harian mandiri tanpa batas',
+      id: 'monthly',
+      title: 'BULANAN',
+      badge: 'FULL AKSES',
+      subtitle: 'Buka seluruh fitur tanpa batas kuota setiap bulan',
       accent: 'sky',
-      monthly: {
-        price: 'Rp 15.000 / bln',
-        originalPrice: 'Rp 30.000',
-        discountTag: 'Hemat 50%',
+      pricing: {
+        price: 'Rp 25.000 / bln',
         periodText: 'Tagihan bulanan',
       },
-      yearly: {
-        price: 'Rp 162.000 / thn',
-        originalPrice: 'Rp 360.000',
-        discountTag: 'Hemat 55%',
-        periodText: 'Setara Rp 13.500/bln • Ekstra 10%',
-      },
-      features: [
-        'Unlimited Transaksi',
-        'Maksimal 3 Dompet & 3 Pos Tabungan',
-        'Kategori & Anggaran Tanpa Batas',
-        'Maksimal 3 Tagihan Rutin',
-        'Pie Chart & Export Data',
-      ],
+      features: FULL_ACCESS_FEATURES,
       cta: {
-        id: 'plan-basic',
-        label: 'Pilih Basic',
-        sublabel: 'Paket Basic',
+        id: 'plan-monthly',
+        label: 'Pilih Bulanan',
+        sublabel: 'Paket Bulanan',
         href: '#unduh',
         isPlaceholder: false,
-        ariaLabel: 'Pilih paket Sakuwara Basic via WhatsApp',
+        ariaLabel: 'Pilih paket Sakuwara Full Akses Bulanan via WhatsApp',
         icon: 'zap',
         whatsapp: {
           nomor: DEFAULT_WHATSAPP_NUMBER,
           message:
-            'Halo Kak, saya tertarik berlangganan paket Basic Sakuwara. Boleh dibantu informasi cara aktivasinya?',
+            'Halo Admin, saya mau paket Full Akses Bulanan Sakuwara (Rp 25.000/bln). Boleh dibantu informasi cara aktivasinya?',
         },
       },
     },
     {
-      id: 'premium',
-      title: 'PREMIUM',
-      badge: 'POPULER & REKOMENDASI',
-      subtitle: 'Pilihan terbaik keluarga dan pengelolaan multi-pos',
+      id: 'yearly',
+      title: 'TAHUNAN',
+      badge: 'HEMAT 7% • POPULER',
+      subtitle: 'Akses penuh seluruh fitur lebih hemat 1 tahun penuh',
       accent: 'emerald',
       featured: true,
-      monthly: {
-        price: 'Rp 45.000 / bln',
-        originalPrice: 'Rp 89.000',
-        discountTag: 'Hemat 49%',
-        periodText: 'Tagihan bulanan',
+      pricing: {
+        price: 'Rp 280.000 / thn',
+        originalPrice: 'Rp 300.000',
+        discountTag: 'Hemat Rp 20rb',
+        periodText: 'Setara Rp 23.333/bln • Hemat 7%',
       },
-      yearly: {
-        price: 'Rp 486.000 / thn',
-        originalPrice: 'Rp 1.068.000',
-        discountTag: 'Hemat 54%',
-        periodText: 'Setara Rp 40.500/bln • Ekstra 10%',
-      },
-      features: [
-        'Seluruh Fitur Paket Basic',
-        'Unlimited Dompet, Tabungan & Transfer Saldo',
-        'Unlimited Tagihan Berulang',
-        'Lampiran Foto Bukti Struk (Transaksi & Tagihan)',
-        'Warna Custom Bebas (#HEX)',
-        'Maksimal 3 Aset + 5 Notes Asumsi',
-      ],
+      features: FULL_ACCESS_FEATURES,
       cta: {
-        id: 'plan-premium',
-        label: 'Pilih Premium',
-        sublabel: 'Paket Premium',
+        id: 'plan-yearly',
+        label: 'Pilih Tahunan',
+        sublabel: 'Paket Tahunan',
         href: '#unduh',
         isPlaceholder: false,
-        ariaLabel: 'Pilih paket Sakuwara Premium via WhatsApp',
+        ariaLabel: 'Pilih paket Sakuwara Full Akses Tahunan via WhatsApp',
         icon: 'sparkles',
         whatsapp: {
           nomor: DEFAULT_WHATSAPP_NUMBER,
           message:
-            'Halo Kak, saya tertarik berlangganan paket Premium Sakuwara. Boleh dibantu informasi cara aktivasinya?',
-        },
-      },
-    },
-    {
-      id: 'max',
-      title: 'MAX',
-      badge: 'ALL-ACCESS LENGKAP',
-      subtitle: 'Kekayaan bersih, manajemen aset, dan notes proyeksi',
-      accent: 'amber',
-      monthly: {
-        price: 'Rp 75.000 / bln',
-        originalPrice: 'Rp 119.000',
-        discountTag: 'Hemat 37%',
-        periodText: 'Tagihan bulanan',
-      },
-      yearly: {
-        price: 'Rp 810.000 / thn',
-        originalPrice: 'Rp 1.428.000',
-        discountTag: 'Hemat 43%',
-        periodText: 'Setara Rp 67.500/bln • Ekstra 10%',
-      },
-      features: [
-        'Seluruh Fitur Paket Premium',
-        'Unlimited Manajemen Aset, Revaluasi & Dokumen Aset',
-        'Unlimited Notes Pengeluaran Asumsi & Rincian Item',
-        'Multi-series Spline Line Chart',
-        'Multi-Sheet Excel Export',
-        'Dukungan Prioritas',
-      ],
-      cta: {
-        id: 'plan-max',
-        label: 'Pilih Max',
-        sublabel: 'Paket Max',
-        href: '#unduh',
-        isPlaceholder: false,
-        ariaLabel: 'Pilih paket Sakuwara Max via WhatsApp',
-        icon: 'crown',
-        whatsapp: {
-          nomor: DEFAULT_WHATSAPP_NUMBER,
-          message:
-            'Halo Kak, saya tertarik berlangganan paket Max Sakuwara. Boleh dibantu informasi cara aktivasinya?',
+            'Halo Admin, saya mau paket Full Akses Tahunan Sakuwara (Rp 280.000/thn). Boleh dibantu informasi cara aktivasinya?',
         },
       },
     },

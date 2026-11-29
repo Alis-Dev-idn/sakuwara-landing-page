@@ -141,14 +141,13 @@ export interface PricingPeriodDetails {
 }
 
 export interface PricingPlanConfig {
-  id: 'free' | 'basic' | 'premium' | 'max';
+  id: 'free' | 'monthly' | 'yearly';
   title: string;
   badge?: string;
   subtitle: string;
   accent: 'neutral' | 'sky' | 'emerald' | 'amber';
   featured?: boolean;
-  monthly: PricingPeriodDetails;
-  yearly: PricingPeriodDetails;
+  pricing: PricingPeriodDetails;
   features: string[];
   cta: DownloadCtaConfig;
 }
@@ -157,9 +156,6 @@ export interface PricingConfig {
   eyebrow: string;
   title: string;
   subtitle: string;
-  monthlyLabel: string;
-  yearlyLabel: string;
-  yearlyBadge: string;
   footnote: string;
   plans: PricingPlanConfig[];
 }
