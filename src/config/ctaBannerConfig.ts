@@ -21,7 +21,7 @@ export const ctaBannerConfig: CtaBannerConfig = {
     id: 'apk',
     label: 'Download APK',
     sublabel: 'Langsung Unduh',
-    href: 'https://drive.google.com/file/d/1L7WK-Ft38ZUAIJkWdHWIfqCl2hCZTYZa/view?usp=sharing',
+    href: 'https://drive.google.com/file/d/1vUew088IRaboi5MEP__5zCPPxYtnSdiV/view?usp=sharing',
     isPlaceholder: false,
     ariaLabel: 'Unduh installer APK Sakuwara sekarang',
     icon: 'download',
